@@ -1,0 +1,200 @@
+<Page x:Class="wpf_ui_template.Views.Pages.TodoPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+    <Grid Margin="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="16" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*" />
+            <ColumnDefinition Width="16" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Grid.ColumnSpan="3"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   Text="Todo Management" />
+
+        <ui:Card Grid.Row="2" Grid.Column="0">
+            <Grid Margin="8">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="12" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <WrapPanel Grid.Row="0">
+                    <StackPanel Width="260" Margin="0,0,12,0">
+                        <TextBlock Margin="0,0,0,6" Text="Search" />
+                        <TextBox Text="{Binding ViewModel.SearchText, UpdateSourceTrigger=PropertyChanged}" />
+                    </StackPanel>
+
+                    <StackPanel Width="140" Margin="0,0,12,0">
+                        <TextBlock Margin="0,0,0,6" Text="Status" />
+                        <ComboBox ItemsSource="{Binding ViewModel.StatusFilterOptions}"
+                                  SelectedItem="{Binding ViewModel.SelectedStatusFilter}" />
+                    </StackPanel>
+
+                    <StackPanel Width="190" Margin="0,0,12,0">
+                        <TextBlock Margin="0,0,0,6" Text="Sort" />
+                        <ComboBox ItemsSource="{Binding ViewModel.SortOptions}"
+                                  SelectedItem="{Binding ViewModel.SelectedSortOption}" />
+                    </StackPanel>
+
+                    <StackPanel Width="120" Margin="0,0,12,0">
+                        <TextBlock Margin="0,0,0,6" Text="Page size" />
+                        <ComboBox ItemsSource="{Binding ViewModel.PageSizeOptions}"
+                                  SelectedItem="{Binding ViewModel.PageSize}" />
+                    </StackPanel>
+
+                    <ui:Button Margin="0,23,0,0"
+                               Content="Reset filters"
+                               Command="{Binding ViewModel.ResetFiltersCommand}" />
+                </WrapPanel>
+
+                <DataGrid Grid.Row="2"
+                          ItemsSource="{Binding ViewModel.Items}"
+                          SelectedItem="{Binding ViewModel.SelectedItem, Mode=TwoWay}"
+                          AutoGenerateColumns="False"
+                          CanUserAddRows="False"
+                          IsReadOnly="True"
+                          SelectionMode="Single">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Title"
+                                            Binding="{Binding Title}"
+                                            Width="2*" />
+                        <DataGridTextColumn Header="Description"
+                                            Binding="{Binding Description}"
+                                            Width="3*" />
+                        <DataGridCheckBoxColumn Header="Done"
+                                                Binding="{Binding IsCompleted}"
+                                                Width="*" />
+                        <DataGridTextColumn Header="Created"
+                                            Binding="{Binding CreatedAt, StringFormat=yyyy-MM-dd HH:mm}"
+                                            Width="*" />
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <Grid Grid.Row="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="8" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="12" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <ui:Button Grid.Column="0"
+                               Width="90"
+                               Content="Previous"
+                               Command="{Binding ViewModel.PreviousPageCommand}" />
+
+                    <ui:Button Grid.Column="2"
+                               Width="70"
+                               Content="Next"
+                               Command="{Binding ViewModel.NextPageCommand}" />
+
+                    <TextBlock Grid.Column="4"
+                               VerticalAlignment="Center"
+                               Text="Go to:" />
+
+                    <ComboBox Grid.Column="6"
+                              Width="70"
+                              ItemsSource="{Binding ViewModel.PageNumbers}"
+                              SelectedItem="{Binding ViewModel.SelectedPage}" />
+
+                    <TextBlock Grid.Column="8"
+                               VerticalAlignment="Center"
+                               FontWeight="SemiBold"
+                               Text="{Binding ViewModel.PageIndicator}" />
+
+                    <TextBlock Grid.Column="10"
+                               VerticalAlignment="Center"
+                               Opacity="0.8"
+                               Text="{Binding ViewModel.PaginationSummary}" />
+                </Grid>
+            </Grid>
+        </ui:Card>
+
+        <ui:Card Grid.Row="2" Grid.Column="2">
+            <Grid Margin="12">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <TextBlock FontSize="20"
+                           FontWeight="SemiBold"
+                           Text="Todo Editor" />
+
+                <StackPanel Grid.Row="1" Margin="0,12,0,0">
+                    <TextBlock Margin="0,0,0,6" Text="Title" />
+                    <TextBox Text="{Binding ViewModel.TitleInput, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Margin="0,12,0,0">
+                    <TextBlock Margin="0,0,0,6" Text="Description" />
+                    <TextBox Height="90"
+                             TextWrapping="Wrap"
+                             AcceptsReturn="True"
+                             VerticalScrollBarVisibility="Auto"
+                             Text="{Binding ViewModel.DescriptionInput, UpdateSourceTrigger=PropertyChanged}" />
+                </StackPanel>
+
+                <CheckBox Grid.Row="3"
+                          Margin="0,12,0,0"
+                          Content="Completed"
+                          IsChecked="{Binding ViewModel.IsCompletedInput}" />
+
+                <UniformGrid Grid.Row="4" Margin="0,12,0,0" Columns="2" Rows="2">
+                    <ui:Button Margin="0,0,8,8"
+                               Appearance="Primary"
+                               Content="Add"
+                               Command="{Binding ViewModel.AddTodoCommand}" />
+                    <ui:Button Margin="0,0,0,8"
+                               Content="Update"
+                               Command="{Binding ViewModel.UpdateSelectedTodoCommand}" />
+                    <ui:Button Margin="0,0,8,0"
+                               Content="Toggle Complete"
+                               Command="{Binding ViewModel.ToggleSelectedTodoCommand}" />
+                    <ui:Button Margin="0,0,0,0"
+                               Appearance="Danger"
+                               Content="Delete"
+                               Command="{Binding ViewModel.DeleteSelectedTodoCommand}" />
+                </UniformGrid>
+
+                <ui:Button Grid.Row="5"
+                           Margin="0,12,0,0"
+                           Content="Clear form"
+                           Command="{Binding ViewModel.ClearFormCommand}" />
+
+                <TextBlock Grid.Row="6"
+                           Margin="0,16,0,0"
+                           TextWrapping="Wrap"
+                           Opacity="0.8"
+                           Text="{Binding ViewModel.StatusMessage}" />
+            </Grid>
+        </ui:Card>
+    </Grid>
+</Page>

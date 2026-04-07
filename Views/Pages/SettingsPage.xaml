@@ -1,0 +1,41 @@
+<Page x:Class="wpf_ui_template.Views.Pages.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+    mc:Ignorable="d">
+    <Grid Margin="{StaticResource PagePadding}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="16" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   FontSize="28"
+                   FontWeight="SemiBold"
+                   Text="Settings" />
+
+        <ui:Card Grid.Row="2" MaxWidth="520">
+            <StackPanel Margin="16">
+                <TextBlock Margin="0,0,0,6" Text="App title" />
+                <TextBox Text="{Binding ViewModel.AppTitle, UpdateSourceTrigger=PropertyChanged}" />
+
+                <TextBlock Margin="0,16,0,6" Text="Theme" />
+                <ComboBox ItemsSource="{Binding ViewModel.ThemeOptions}"
+                          SelectedItem="{Binding ViewModel.SelectedTheme}" />
+
+                <ui:Button Margin="0,20,0,0"
+                           Width="140"
+                           Appearance="Primary"
+                           Content="Save"
+                           Command="{Binding ViewModel.SaveCommand}" />
+
+                <TextBlock Margin="0,12,0,0"
+                           Opacity="0.8"
+                           Text="{Binding ViewModel.SaveMessage}" />
+            </StackPanel>
+        </ui:Card>
+    </Grid>
+</Page>
